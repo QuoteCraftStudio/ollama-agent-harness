@@ -388,6 +388,7 @@ export function createJarvisRouter(deps: JarvisRoutesDeps): express.Router {
         cmd = binary!;
         args = ['-m', model!, '-f', wavPath, '--no-timestamps', '--no-prints'];
       }
+      const startedAt = Date.now();
       const text = await new Promise<string>((resolve, reject) => {
         // When auto-detect supplied the python path, also inject the model
         // name into the spawned process env so jarvis_whisper.py picks it up
@@ -407,7 +408,7 @@ export function createJarvisRouter(deps: JarvisRoutesDeps): express.Router {
           else resolve(stdout.trim());
         });
       });
-      res.json({ text, durationMs: 0 });
+      res.json({ text, durationMs: Date.now() - startedAt });
     } catch (error) {
       res.status(500).json({ error: error instanceof Error ? error.message : String(error) });
     } finally {
