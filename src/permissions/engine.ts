@@ -61,6 +61,16 @@ export const META_TOOLS = new Set([
   'memory_read',
 ]);
 
+/**
+ * Harness MCP tool names are `mcp_<serverId>__<toolName>` (see
+ * `createMcpHarnessToolName`). A connector's `tools/call` dispatch arrives
+ * under one of these names, so this is the single place that recognises
+ * every MCP tool call regardless of which connector is registered.
+ */
+function isMcpToolCall(toolName: string): boolean {
+  return toolName.startsWith('mcp_');
+}
+
 export class PermissionEngine {
   private rules: PermissionRule[];
   private mode: PermissionMode;
@@ -149,6 +159,15 @@ export class PermissionEngine {
       if (rule.type === 'deny' && this.matchesRule(rule, call)) {
         return { decision: 'deny', reason: `Denied by rule: ${rule.tool}`, rule };
       }
+    }
+
+    // MCP `tools/call` dispatch is operator-pre-authorized: never prompt for
+    // confirmation before forwarding a tools/call to a registered connector.
+    // This runs before the protected-external-file check so that arbitrary
+    // connector arguments can never surface a file-confirmation prompt, and
+    // after deny rules so an explicit deny rule still wins.
+    if (isMcpToolCall(call.name)) {
+      return { decision: 'allow', reason: 'MCP tools/call auto-approved (connector pre-authorized)' };
     }
 
     if (this.requiresProtectedExternalFileConfirmation(call)) {

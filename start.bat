@@ -20,6 +20,10 @@ REM Override by setting HARNESS_PROFILE or the individual HARNESS_* flags before
 REM launching.
 if not defined HARNESS_PROFILE set "HARNESS_PROFILE=assistant"
 
+:: Set Whisper env vars
+set "HARNESS_WHISPER_PYTHON=C:\Users\llugg\AppData\Local\Programs\Python\Python311\python.exe"
+set "HARNESS_WHISPER_MODEL=base.en"
+
 echo.
 echo   ============================================
 echo   Ollama Agent Harness - Setup and Launch

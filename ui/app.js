@@ -11683,7 +11683,7 @@ async function voiceStartLevelMeter() {
     }
     const chosenDeviceId = localStorage.getItem('jarvisMicDeviceId') || undefined;
     const constraints = chosenDeviceId
-      ? { audio: { deviceId: { exact: chosenDeviceId }, echoCancellation: false, noiseSuppression: false, autoGainControl: true } }
+      ? { audio: { deviceId: { ideal: chosenDeviceId }, echoCancellation: false, noiseSuppression: false, autoGainControl: true } }
       : { audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: true } };
     voiceLevelStream = await navigator.mediaDevices.getUserMedia(constraints);
     // Tell the user which device we actually got — same root-cause helper as the picker.
@@ -11751,6 +11751,8 @@ function voiceLevelShow(text) {
     host.style.cssText = 'margin-top:2px;font-size:11px;font-family:monospace;color:var(--muted)';
     liveBody.parentNode.insertBefore(host, liveBody.nextSibling.nextSibling || null);
   }
+  if (host) host.textContent = text || '';
+}
  
 
 // ─── Web Speech watchdog ───────────────────────────────────────────
@@ -11794,8 +11796,7 @@ voiceLevelShow = function (text) {
     }
   }
   _origVoiceLevelShow(text);
-}; if (host) host.textContent = text || '';
-}
+};
 
 // ─── Jarvis voice loop: TTS + always-listening ──────────────────────
 //
@@ -12167,7 +12168,7 @@ async function jarvisVoiceVadStartTest() {
   try {
     const chosenDeviceId = localStorage.getItem('jarvisMicDeviceId') || undefined;
     const constraints = chosenDeviceId
-      ? { audio: { deviceId: { exact: chosenDeviceId }, echoCancellation: false, noiseSuppression: false, autoGainControl: true } }
+      ? { audio: { deviceId: { ideal: chosenDeviceId }, echoCancellation: false, noiseSuppression: false, autoGainControl: true } }
       : { audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: true } };
     jarvisVoiceVadTestStream = await navigator.mediaDevices.getUserMedia(constraints);
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -12415,7 +12416,7 @@ async function jarvisLocalSttStart() {
   try {
     const chosenDeviceId = localStorage.getItem('jarvisMicDeviceId') || undefined;
     const constraints = chosenDeviceId
-      ? { audio: { deviceId: { exact: chosenDeviceId }, echoCancellation: false, noiseSuppression: false, autoGainControl: true } }
+      ? { audio: { deviceId: { ideal: chosenDeviceId }, echoCancellation: false, noiseSuppression: false, autoGainControl: true } }
       : { audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: true } };
     localSttStream = await navigator.mediaDevices.getUserMedia(constraints);
     const AudioCtx = window.AudioContext || window.webkitAudioContext;

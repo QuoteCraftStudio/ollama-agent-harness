@@ -59,7 +59,9 @@ export class OllamaClient implements IChatClient {
       },
     });
     this.model = config.model;
-    this.keepAlive = config.keepAlive ?? '5m';
+    // Long keep-alive: gpt-oss:20b takes ~30s to reload on this machine, so the
+    // old '5m' default made every idle conversation pay a full reload penalty.
+    this.keepAlive = config.keepAlive ?? '12h';
     this.numCtx = config.numCtx;
     this.onRequestEvent = config.onRequestEvent;
   }
